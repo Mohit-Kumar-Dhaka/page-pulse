@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { ErrorResponse } from "@/lib/types";
 
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+
 export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
     let body: Record<string, unknown>;
@@ -16,7 +18,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     }
 
     // Forward the audit request to your Spring Boot backend (MongoDB)
-    const backendRes = await fetch("http://localhost:8080/api/audit", {
+    const backendRes = await fetch(`${BACKEND_URL}/api/audit`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ url: url.trim() }),
@@ -33,7 +35,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     console.error("Failed to connect to Spring Boot backend:", error);
     return buildErrorResponse(
       "Internal Server Error",
-      "Could not connect to the backend server. Please ensure Spring Boot is running on http://localhost:8080.",
+      `Could not connect to the backend server. Please ensure Spring Boot is running on ${BACKEND_URL}.`,
       500
     );
   }

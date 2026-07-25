@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+
 export async function GET(): Promise<NextResponse> {
   try {
-    const backendRes = await fetch("http://localhost:8080/api/recent", {
+    const backendRes = await fetch(`${BACKEND_URL}/api/recent`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
     });
